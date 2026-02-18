@@ -7,7 +7,7 @@ marketplace-switcher/package-lock.json
 # VSCode / VSCodium
 .vscode-test/
 *.vsix
-
+marketplace-switcher/*.vsix
 # Environment
 .env
 .env.local

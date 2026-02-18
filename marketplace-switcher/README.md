@@ -1,58 +1,102 @@
-# Marketplace Switcher Extension
+# Marketplace Switcher for VSCodium
 
-A VSCodium extension for switching between Microsoft Marketplace and Open VSX Registry.
+Switch between Microsoft Marketplace and Open VSX Registry in VSCodium with a single command.
 
-## Features
+## Quick Start
 
-- Toggle between marketplaces with one command
-- Check current marketplace status
-- Cross-platform support (Linux, Windows, macOS)
-- Auto-detection & instant restart
+### Option 1: VSIX Extension (Recommended)
 
-## Installation
+1. **Install Extension**
 
-1. Open VSCodium Extensions (`Ctrl+Shift+X`)
-2. Click ⋯ → **Install from VSIX...**
-3. Select `marketplace-switcher-0.0.1.vsix`
+   ```
+   Open VSCodium → Extensions (Ctrl+Shift+X) → ⋯ → Install from VSIX
+   Select: marketplace-switcher-0.0.1.vsix
+   ```
 
-**Linux Setup** (one-time):
-```bash
-sudo chown $USER:$USER /opt/vscodium/resources/app/product.json
+2. **Linux Setup** (one-time)
+
+   ```bash
+   sudo chown $USER:$USER /opt/vscodium/resources/app/product.json
+   ```
+
+3. **Use Commands**
+   - Press `Ctrl+Shift+P`
+   - Type `Marketplace: Switch Source` or `Marketplace: Check Status`
+
+## Available Commands
+
+### Extension Commands
+
+Press `Ctrl+Shift+P` (Linux/Windows) or `Cmd+Shift+P` (macOS):
+
+| Command                      | Description                                |
+| ---------------------------- | ------------------------------------------ |
+| `Marketplace: Switch Source` | Toggle between MS Marketplace and Open VSX |
+| `Marketplace: Check Status`  | Show currently active marketplace          |
+
+## Technical Details
+
+### Marketplace Configurations
+
+**Open VSX Registry** (VSCodium Default):
+
+```json
+{
+  "serviceUrl": "https://open-vsx.org/vscode/gallery",
+  "itemUrl": "https://open-vsx.org/vscode/item"
+}
 ```
 
-## Usage
+**Microsoft Marketplace** (VS Code Default):
 
-Press `Ctrl+Shift+P` → Type command:
+```json
+{
+  "serviceUrl": "https://marketplace.visualstudio.com/_apis/public/gallery",
+  "cacheUrl": "https://vscode.blob.core.windows.net/gallery/index",
+  "itemUrl": "https://marketplace.visualstudio.com/items"
+}
+```
 
-| Command | Action |
-|---------|--------|
-| `Marketplace: Switch Source` | Toggle marketplace |
-| `Marketplace: Check Status` | Show current source |
+### File Paths
 
-## Requirements
+| Platform    | product.json Location                                            |
+| ----------- | ---------------------------------------------------------------- |
+| **Linux**   | `/opt/vscodium/resources/app/product.json`                       |
+| **macOS**   | `/Applications/VSCodium.app/Contents/Resources/app/product.json` |
+| **Windows** | `%LOCALAPPDATA%\VSCodium\resources\app\product.json`             |
 
+## Building from Source
+
+```bash
+cd marketplace-switcher/
+npm install
+npm run lint
+npm run test
+vsce package
+```
+
+**Requirements**:
+
+- Node.js
 - VSCodium 1.104+
-- Linux: Write permissions to `/opt/vscodium/resources/app/product.json`
+- VSCode Engine: ^1.104.0
 
 ## Troubleshooting
 
-**Permission denied (Linux)**:
+### Permission Denied (Linux)
+
 ```bash
 sudo chown $USER:$USER /opt/vscodium/resources/app/product.json
 ```
 
-**File not found**: Verify VSCodium installed at default path:
-- Linux: `/opt/vscodium/resources/app/product.json`
-- macOS: `/Applications/VSCodium.app/Contents/Resources/app/product.json`
-- Windows: `%LOCALAPPDATA%\VSCodium\resources\app\product.json`
+> Re-run after VSCodium updates via package manager
 
-## Quick Reference
+### File Not Found
 
-| Platform | Command Palette | Switch Command |
-|----------|----------------|----------------|
-| Linux/Windows | `Ctrl+Shift+P` | `Marketplace: Switch Source` |
-| macOS | `Cmd+Shift+P` | `Marketplace: Switch Source` |
+Verify VSCodium installation path matches platform defaults above.
 
-## License
+### Extension Not Working
 
-Provided as-is for VSCodium users.
+1. Reload VSCodium: `Ctrl+Shift+P` → "Reload Window"
+2. Reinstall VSIX file
+3. Check console for errors (Help → Toggle Developer Tools)
