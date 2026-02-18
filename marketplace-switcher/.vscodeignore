@@ -1,0 +1,38 @@
+# VSCode Extension Packaging Ignore File
+
+# Development files
+.vscode/**
+.vscode-test/**
+test/**
+*.test.js
+*.map
+
+# Config files
+.gitignore
+.yarnrc
+vsc-extension-quickstart.md
+jsconfig.json
+eslint.config.mjs
+.vscode-test.mjs
+
+# Dependencies
+node_modules/**
+package-lock.json
+
+# Build artifacts
+*.vsix
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Misc
+.env
+.env.local
+CHANGELOG.md
+extension-first.js
+vscodium-marketplace-switcher.sh
