@@ -22,7 +22,42 @@
       "command": "marketplace-switcher.status",
       "title": "Marketplace: Check Status"
       }
-    ]
+    ],
+    "configuration": {
+      "title": "Marketplace Switcher",
+      "properties": {
+        "marketplaceSwitcher.productJsonPath": {
+          "type": "string",
+          "default": "",
+          "description": "Custom path to product.json file. Leave empty to use default path for your OS.",
+          "scope": "machine"
+        },
+        "marketplaceSwitcher.linuxPath": {
+          "type": "string",
+          "default": "/opt/vscodium/resources/app/product.json",
+          "description": "Default path for Linux systems",
+          "scope": "machine"
+        },
+        "marketplaceSwitcher.macPath": {
+          "type": "string",
+          "default": "/Applications/VSCodium.app/Contents/Resources/app/product.json",
+          "description": "Default path for macOS systems",
+          "scope": "machine"
+        },
+        "marketplaceSwitcher.windowsUserPath": {
+          "type": "string",
+          "default": "%LOCALAPPDATA%\\VSCodium\\resources\\app\\product.json",
+          "description": "Default user path for Windows systems",
+          "scope": "machine"
+        },
+        "marketplaceSwitcher.windowsSystemPath": {
+          "type": "string",
+          "default": "C:\\Program Files\\VSCodium\\resources\\app\\product.json",
+          "description": "Default system path for Windows systems",
+          "scope": "machine"
+        }
+      }
+    }
   },
   "scripts": {
     "lint": "eslint .",

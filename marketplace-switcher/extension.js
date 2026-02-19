@@ -63,20 +63,43 @@ function activate(context) {
 
 // Helper function to detect file path based on operating system
 function getProductJsonPath() {
+    const config = vscode.workspace.getConfiguration('marketplaceSwitcher');
+    
+    // First priority: Custom path from settings
+    let customPath = config.get('productJsonPath', '');
+    if (customPath && customPath.trim() !== '') {
+        if (fs.existsSync(customPath)) {
+            return customPath;
+        } else {
+            vscode.window.showErrorMessage(`Custom path not found: ${customPath}`);
+            return null;
+        }
+    }
+    
+    // Second priority: Platform-specific settings or defaults
     let filePath = '';
     if (process.platform === 'linux') {
-        filePath = '/opt/vscodium/resources/app/product.json';
+        filePath = config.get('linuxPath', '/opt/vscodium/resources/app/product.json');
     } else if (process.platform === 'darwin') {
-        filePath = '/Applications/VSCodium.app/Contents/Resources/app/product.json';
+        filePath = config.get('macPath', '/Applications/VSCodium.app/Contents/Resources/app/product.json');
     } else if (process.platform === 'win32') {
-        filePath = path.join(process.env.LOCALAPPDATA, 'VSCodium', 'resources', 'app', 'product.json');
+        const windowsUserPath = config.get('windowsUserPath', '');
+        const windowsSystemPath = config.get('windowsSystemPath', 'C:\\Program Files\\VSCodium\\resources\\app\\product.json');
+        
+        // Expand %LOCALAPPDATA% if present
+        let userPath = windowsUserPath.replace('%LOCALAPPDATA%', process.env.LOCALAPPDATA || '');
+        if (!userPath || userPath === '') {
+            userPath = path.join(process.env.LOCALAPPDATA || '', 'VSCodium', 'resources', 'app', 'product.json');
+        }
+        
+        filePath = userPath;
         if (!fs.existsSync(filePath)) {
-            filePath = 'C:\\Program Files\\VSCodium\\resources\\app\\product.json';
+            filePath = windowsSystemPath;
         }
     }
 
     if (!fs.existsSync(filePath)) {
-        vscode.window.showErrorMessage(`Config file not found: ${filePath}`);
+        vscode.window.showErrorMessage(`Config file not found: ${filePath}. You can set a custom path in Settings.`);
         return null;
     }
     return filePath;
