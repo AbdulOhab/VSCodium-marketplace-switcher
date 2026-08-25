@@ -34,5 +34,5 @@ npm-debug.log*
 .env
 .env.local
 CHANGELOG.md
-extension-first.js
 vscodium-marketplace-switcher.sh
+x-note/**

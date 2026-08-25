@@ -2,8 +2,12 @@
   "name": "marketplace-switcher",
   "displayName": "Marketplace Switcher",
   "description": "Switches between MS and Open-VSX",
-  "version": "0.0.1",
+  "version": "1.0.0",
   "icon": "icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AbdulOhab/vscodium-source-swap.git"
+  },
   "engines": {
     "vscode": "^1.104.0"
   },

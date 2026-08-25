@@ -2,15 +2,6 @@
 
 Switch between Microsoft Marketplace and Open VSX Registry in VSCodium with a single command.
 
-## What's Included
-
-This project provides **two ways** to switch marketplaces:
-
-1. **VSIX Extension** - Install directly into VSCodium (Cross-platform)
-2. **Shell Script** - Standalone bash script (Linux only)
-
-Both methods modify VSCodium's `product.json` to change the extension gallery source.
-
 ## Quick Start
 
 ### Option 1: VSIX Extension (Recommended)
@@ -36,19 +27,6 @@ Both methods modify VSCodium's `product.json` to change the extension gallery so
    - Go to Settings (`Ctrl+,` or `Cmd+,`)
    - Search for "Marketplace Switcher"
    - Set custom `product.json` path if needed
-
-### Option 2: Shell Script (Linux Only)
-
-```bash
-chmod +x vscodium-marketplace-switcher.sh
-./vscodium-marketplace-switcher.sh
-```
-
-Interactive menu:
-
-- Check current status
-- Switch marketplace
-- Auto-detects current source
 
 ## Available Commands
 
@@ -92,29 +70,34 @@ Press `Ctrl+Shift+P` (Linux/Windows) or `Cmd+Shift+P` (macOS):
 | **macOS**   | `/Applications/VSCodium.app/Contents/Resources/app/product.json` |
 | **Windows** | `%LOCALAPPDATA%\VSCodium\resources\app\product.json`             |
 
-**Custom Path Support**: You can configure custom paths in Settings → Extensions → Marketplace Switcher.
+**Custom Path Support**: Configure custom paths in Settings if your VSCodium installation is in a non-standard location.
 
 ## Configuration Settings
 
 Access via `Ctrl+,` (or `Cmd+,`) → Search "Marketplace Switcher":
 
-| Setting                      | Description                                      | Default                                          |
-| ---------------------------- | ------------------------------------------------ | ------------------------------------------------ |
-| `Product Json Path`          | Custom path to product.json (overrides defaults) | Empty (uses platform default)                    |
-| `Linux Path`                 | Default path for Linux                           | `/opt/vscodium/resources/app/product.json`       |
-| `Mac Path`                   | Default path for macOS                           | `/Applications/VSCodium.app/.../product.json`    |
-| `Windows User Path`          | User installation path for Windows               | `%LOCALAPPDATA%\VSCodium\...\product.json`       |
-| `Windows System Path`        | System installation path for Windows             | `C:\Program Files\VSCodium\...\product.json`    |
+| Setting                                        | Description                                      |
+| ---------------------------------------------- | ------------------------------------------------ |
+| `Marketplace Switcher: Product Json Path`      | Custom path to product.json (overrides defaults) |
+| `Marketplace Switcher: Linux Path`             | Default path for Linux systems                   |
+| `Marketplace Switcher: Mac Path`               | Default path for macOS systems                   |
+| `Marketplace Switcher: Windows User Path`      | User installation path for Windows               |
+| `Marketplace Switcher: Windows System Path`    | System installation path for Windows             |
 
 **Priority Order**:
-1. Custom path (if set)
-2. Platform-specific setting
-3. Built-in default
+1. Custom path (if configured)
+2. Platform-specific setting from configuration
+3. Built-in default for your platform
+
+**Example Use Cases**:
+- Portable VSCodium installation
+- Custom installation directory
+- Testing multiple VSCodium instances
+- Corporate/managed installations
 
 ## Building from Source
 
 ```bash
-cd marketplace-switcher/
 npm install
 npm run lint
 vsce package
@@ -138,16 +121,12 @@ sudo chown $USER:$USER /opt/vscodium/resources/app/product.json
 
 ### File Not Found
 
-Verify VSCodium installation path matches platform defaults above, or configure a custom path in Settings → Extensions → Marketplace Switcher → Product Json Path.
-
-### Custom Installation Location
-
-If VSCodium is installed in a non-standard location:
+Verify VSCodium installation path matches platform defaults above, or configure a custom path:
 
 1. Open Settings (`Ctrl+,` or `Cmd+,`)
 2. Search for "Marketplace Switcher: Product Json Path"
-3. Enter the full path to your `product.json` file
-4. Example: `/custom/path/vscodium/resources/app/product.json`
+3. Enter full path: `/your/custom/path/product.json`
+4. Restart VSCodium
 
 ### Extension Not Working
 
