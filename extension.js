@@ -2,9 +2,10 @@ const vscode = require('vscode');
 const fs = require('fs');
 const path = require('path');
 
+/** @param {vscode.ExtensionContext} context */
 function activate(context) {
     // --- Marketplace Switch ---
-    let switchCmd = vscode.commands.registerCommand('marketplace-switcher.switch', function () {
+    let switchCmd = vscode.commands.registerCommand('source-swap.switch', function () {
         const filePath = getProductJsonPath();
         if (!filePath) return;
 
@@ -40,7 +41,7 @@ function activate(context) {
     });
 
     // --- Status Check ---
-    let statusCmd = vscode.commands.registerCommand('marketplace-switcher.status', function () {
+    let statusCmd = vscode.commands.registerCommand('source-swap.status', function () {
         const filePath = getProductJsonPath();
         if (!filePath) return;
 
@@ -63,7 +64,7 @@ function activate(context) {
 
 // Helper function to detect file path based on operating system
 function getProductJsonPath() {
-    const config = vscode.workspace.getConfiguration('marketplaceSwitcher');
+    const config = vscode.workspace.getConfiguration('sourceSwap');
     
     // First priority: Custom path from settings
     let customPath = config.get('productJsonPath', '');

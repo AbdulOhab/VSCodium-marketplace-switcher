@@ -1,4 +1,4 @@
-# Marketplace Switcher for VSCodium
+# Source Swap for VSCodium
 
 Switch between Microsoft Marketplace and Open VSX Registry in VSCodium with a single command.
 
@@ -10,7 +10,7 @@ Switch between Microsoft Marketplace and Open VSX Registry in VSCodium with a si
 
    ```
    Open VSCodium → Extensions (Ctrl+Shift+X) → ⋯ → Install from VSIX
-   Select: marketplace-switcher-0.0.1.vsix
+   Select: source-swap-1.0.0.vsix
    ```
 
 2. **Linux Setup** (one-time)
@@ -25,7 +25,7 @@ Switch between Microsoft Marketplace and Open VSX Registry in VSCodium with a si
 
 4. **Configure Custom Path** (Optional)
    - Go to Settings (`Ctrl+,` or `Cmd+,`)
-   - Search for "Marketplace Switcher"
+   - Search for "Source Swap"
    - Set custom `product.json` path if needed
 
 ## Available Commands
@@ -36,8 +36,8 @@ Press `Ctrl+Shift+P` (Linux/Windows) or `Cmd+Shift+P` (macOS):
 
 | Command                      | Description                                |
 | ---------------------------- | ------------------------------------------ |
-| `Marketplace: Switch Source` | Toggle between MS Marketplace and Open VSX |
-| `Marketplace: Check Status`  | Show currently active marketplace          |
+| `Source Swap: Switch Source` | Toggle between MS Marketplace and Open VSX |
+| `Source Swap: Check Status`  | Show currently active marketplace          |
 
 ## Technical Details
 
@@ -74,15 +74,15 @@ Press `Ctrl+Shift+P` (Linux/Windows) or `Cmd+Shift+P` (macOS):
 
 ## Configuration Settings
 
-Access via `Ctrl+,` (or `Cmd+,`) → Search "Marketplace Switcher":
+Access via `Ctrl+,` (or `Cmd+,`) → Search "Source Swap":
 
 | Setting                                        | Description                                      |
 | ---------------------------------------------- | ------------------------------------------------ |
-| `Marketplace Switcher: Product Json Path`      | Custom path to product.json (overrides defaults) |
-| `Marketplace Switcher: Linux Path`             | Default path for Linux systems                   |
-| `Marketplace Switcher: Mac Path`               | Default path for macOS systems                   |
-| `Marketplace Switcher: Windows User Path`      | User installation path for Windows               |
-| `Marketplace Switcher: Windows System Path`    | System installation path for Windows             |
+| `Source Swap: Product Json Path`               | Custom path to product.json (overrides defaults) |
+| `Source Swap: Linux Path`                      | Default path for Linux systems                   |
+| `Source Swap: Mac Path`                        | Default path for macOS systems                   |
+| `Source Swap: Windows User Path`               | User installation path for Windows               |
+| `Source Swap: Windows System Path`             | System installation path for Windows             |
 
 **Priority Order**:
 1. Custom path (if configured)
@@ -124,7 +124,7 @@ sudo chown $USER:$USER /opt/vscodium/resources/app/product.json
 Verify VSCodium installation path matches platform defaults above, or configure a custom path:
 
 1. Open Settings (`Ctrl+,` or `Cmd+,`)
-2. Search for "Marketplace Switcher: Product Json Path"
+2. Search for "Source Swap: Product Json Path"
 3. Enter full path: `/your/custom/path/product.json`
 4. Restart VSCodium
 

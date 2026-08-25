@@ -1,13 +1,10 @@
 # Dependencies
 node_modules/
-marketplace-switcher/node_modules/
 package-lock.json
-marketplace-switcher/package-lock.json
 
 # VSCode / VSCodium
 .vscode-test/
 *.vsix
-marketplace-switcher/*.vsix
 # Environment
 .env
 .env.local

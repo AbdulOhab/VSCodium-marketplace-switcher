@@ -1,7 +1,7 @@
 {
-  "name": "marketplace-switcher",
-  "displayName": "Marketplace Switcher",
-  "description": "Switches between MS and Open-VSX",
+  "name": "source-swap",
+  "displayName": "Source Swap",
+  "description": "Switches between MS Marketplace and Open-VSX",
   "version": "1.0.0",
   "icon": "icon.png",
   "repository": {
@@ -19,42 +19,42 @@
   "contributes": {
     "commands": [
       {
-        "command": "marketplace-switcher.switch",
-        "title": "Marketplace: Switch Source"
+        "command": "source-swap.switch",
+        "title": "Source Swap: Switch Source"
       },
       {
-      "command": "marketplace-switcher.status",
-      "title": "Marketplace: Check Status"
+      "command": "source-swap.status",
+      "title": "Source Swap: Check Status"
       }
     ],
     "configuration": {
-      "title": "Marketplace Switcher",
+      "title": "Source Swap",
       "properties": {
-        "marketplaceSwitcher.productJsonPath": {
+        "sourceSwap.productJsonPath": {
           "type": "string",
           "default": "",
           "description": "Custom path to product.json file. Leave empty to use default path for your OS.",
           "scope": "machine"
         },
-        "marketplaceSwitcher.linuxPath": {
+        "sourceSwap.linuxPath": {
           "type": "string",
           "default": "/opt/vscodium/resources/app/product.json",
           "description": "Default path for Linux systems",
           "scope": "machine"
         },
-        "marketplaceSwitcher.macPath": {
+        "sourceSwap.macPath": {
           "type": "string",
           "default": "/Applications/VSCodium.app/Contents/Resources/app/product.json",
           "description": "Default path for macOS systems",
           "scope": "machine"
         },
-        "marketplaceSwitcher.windowsUserPath": {
+        "sourceSwap.windowsUserPath": {
           "type": "string",
           "default": "%LOCALAPPDATA%\\VSCodium\\resources\\app\\product.json",
           "description": "Default user path for Windows systems",
           "scope": "machine"
         },
-        "marketplaceSwitcher.windowsSystemPath": {
+        "sourceSwap.windowsSystemPath": {
           "type": "string",
           "default": "C:\\Program Files\\VSCodium\\resources\\app\\product.json",
           "description": "Default system path for Windows systems",
