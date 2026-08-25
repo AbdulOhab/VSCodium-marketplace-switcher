@@ -25,6 +25,10 @@
       {
       "command": "source-swap.status",
       "title": "Source Swap: Check Status"
+      },
+      {
+        "command": "source-swap.autoSetup",
+        "title": "Source Swap: Auto-Detect & Fix Setup"
       }
     ],
     "configuration": {
