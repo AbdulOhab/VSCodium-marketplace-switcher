@@ -17,7 +17,7 @@ VSCodium (and VS Code) decide which extension marketplace to query based on the 
 
 Same read + check as `switch`, but only reports the current source. It never writes to the file.
 
-### `Source Swap: Auto-Detect & Fix Setup` (`source-swap.autoSetup`)
+### `Source Swap: Auto-Detect & Setup` (`source-swap.autoSetup`)
 
 1. Scans a list of known VSCodium install locations for the current OS (see [File Paths](#file-paths)) and picks the first one that exists.
 2. Saves that path to the `sourceSwap.productJsonPath` setting automatically, so `switch`/`status` use it without any manual configuration.
@@ -62,23 +62,25 @@ Same read + check as `switch`, but only reports the current source. It never wri
 
 | Platform    | product.json Location                                            |
 | ----------- | ---------------------------------------------------------------- |
-| **Linux**   | `/opt/vscodium/resources/app/product.json`                       |
+| **Linux**   | `/usr/share/codium/resources/app/product.json`                   |
 | **macOS**   | `/Applications/VSCodium.app/Contents/Resources/app/product.json` |
 | **Windows** | `%LOCALAPPDATA%\Programs\VSCodium\resources\app\product.json`     |
 
-### Candidates checked by Auto-Detect & Fix Setup
+### Candidates checked by Auto-Detect & Setup
 
 | Platform    | Locations scanned, in order                                                                                                                                                                            |
 | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Linux**   | `/opt/vscodium/...`, `/usr/share/vscodium/...`, `/usr/share/vscodium-bin/...` (AUR), `/snap/vscodium/current/...`                                                                                     |
+| **Linux**   | `/usr/share/codium/...` (official apt/dnf/zypper repo), `/usr/share/vscodium/...` (AUR `vscodium`), `/opt/vscodium-bin/...` (AUR `vscodium-bin`), `/opt/vscodium/...` (manual tarball install), `/snap/codium/current/...` (Snap), `~/.local/share/flatpak/app/com.vscodium.codium/current/active/files/share/codium/...` (Flatpak, per-user), `/var/lib/flatpak/app/com.vscodium.codium/current/active/files/share/codium/...` (Flatpak, system-wide) |
 | **macOS**   | `/Applications/VSCodium.app/...`, `~/Applications/VSCodium.app/...`                                                                                                                                    |
 | **Windows** | `%LOCALAPPDATA%\Programs\VSCodium\...` (per-user), `%LOCALAPPDATA%\VSCodium\...` (older per-user layout), `C:\Program Files\VSCodium\...`, `C:\Program Files (x86)\VSCodium\...`                       |
 
 If none of these match your install, set `sourceSwap.productJsonPath` manually in Settings.
 
+> Flatpak note: editing `product.json` inside a Flatpak install works, but the next time Flatpak updates VSCodium it reinstalls that file and your marketplace choice reverts. Re-run `Source Swap: Switch Source` after each update, or use one of the non-Flatpak install methods above if that's not workable for you.
+
 ## Fixing Permissions Manually
 
-`product.json` is usually installed by a package manager and owned by root/Administrator, so writing to it needs elevated permissions once. `Source Swap: Auto-Detect & Fix Setup` automates this, but if you'd rather do it yourself:
+`product.json` is usually installed by a package manager and owned by root/Administrator, so writing to it needs elevated permissions once. `Source Swap: Auto-Detect & Setup` automates this, but if you'd rather do it yourself:
 
 ### Linux / macOS
 

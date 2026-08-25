@@ -119,10 +119,13 @@ function activate(context) {
 function getCandidatePaths() {
     if (process.platform === 'linux') {
         return [
-            '/opt/vscodium/resources/app/product.json',
+            '/usr/share/codium/resources/app/product.json',
             '/usr/share/vscodium/resources/app/product.json',
-            '/usr/share/vscodium-bin/resources/app/product.json',
-            '/snap/vscodium/current/resources/app/product.json'
+            '/opt/vscodium-bin/resources/app/product.json',
+            '/opt/vscodium/resources/app/product.json',
+            '/snap/codium/current/resources/app/product.json',
+            path.join(os.homedir(), '.local/share/flatpak/app/com.vscodium.codium/current/active/files/share/codium/resources/app/product.json'),
+            '/var/lib/flatpak/app/com.vscodium.codium/current/active/files/share/codium/resources/app/product.json'
         ];
     }
     if (process.platform === 'darwin') {
@@ -160,7 +163,7 @@ function getProductJsonPath() {
     // Second priority: Platform-specific settings or defaults
     let filePath = '';
     if (process.platform === 'linux') {
-        filePath = config.get('linuxPath', '/opt/vscodium/resources/app/product.json');
+        filePath = config.get('linuxPath', '/usr/share/codium/resources/app/product.json');
     } else if (process.platform === 'darwin') {
         filePath = config.get('macPath', '/Applications/VSCodium.app/Contents/Resources/app/product.json');
     } else if (process.platform === 'win32') {

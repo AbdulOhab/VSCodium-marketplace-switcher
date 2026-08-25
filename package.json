@@ -29,7 +29,7 @@
       },
       {
         "command": "source-swap.autoSetup",
-        "title": "Source Swap: Auto-Detect & Fix Setup"
+        "title": "Source Swap: Auto-Detect & Setup"
       }
     ],
     "configuration": {
@@ -43,7 +43,7 @@
         },
         "sourceSwap.linuxPath": {
           "type": "string",
-          "default": "/opt/vscodium/resources/app/product.json",
+          "default": "/usr/share/codium/resources/app/product.json",
           "description": "Default path for Linux systems",
           "scope": "machine"
         },

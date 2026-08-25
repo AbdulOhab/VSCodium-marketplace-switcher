@@ -6,16 +6,15 @@ Switch between Microsoft Marketplace and Open VSX Registry in VSCodium. VSCodium
 
 1. **One-time Setup**
    - Press `Ctrl+Shift+P`
-   - Run `Source Swap: Auto-Detect & Fix Setup`. It finds your VSCodium install and fixes permissions if needed (see [TECHNICAL-DETAILS.md](TECHNICAL-DETAILS.md#fixing-permissions-manually) for the manual steps)
+   - Run `Source Swap: Auto-Detect & Setup`. It finds your VSCodium install and fixes permissions if needed (see [TECHNICAL-DETAILS.md](TECHNICAL-DETAILS.md#fixing-permissions-manually) for the manual steps)
 
 2. **Use Commands**
    - Press `Ctrl+Shift+P`
    - Type `Source Swap: Switch Source` or `Source Swap: Check Status`
 
-3. **Configure Custom Path** (Optional)
-   - Go to Settings (`Ctrl+,` or `Cmd+,`)
-   - Search for "Source Swap"
-   - Set custom `product.json` path if needed
+3. **Restart to Apply**
+   - Reload the window (`Ctrl+Shift+P` → "Reload Window") or restart VSCodium so the switch takes effect
+   - Some installs only pick up the change after a full restart, a reload isn't always enough
 
 ## Available Commands
 
@@ -27,7 +26,7 @@ Press `Ctrl+Shift+P` (Linux/Windows) or `Cmd+Shift+P` (macOS):
 | ---------------------------------------- | ----------------------------------------------- |
 | `Source Swap: Switch Source`             | Toggle between MS Marketplace and Open VSX      |
 | `Source Swap: Check Status`              | Show currently active marketplace               |
-| `Source Swap: Auto-Detect & Fix Setup`   | Find your VSCodium install and fix permissions  |
+| `Source Swap: Auto-Detect & Setup`       | Find your VSCodium install and fix permissions  |
 
 ## Configuration Settings
 
@@ -61,7 +60,7 @@ vsce package
 
 ### Permission Denied
 
-Run `Source Swap: Auto-Detect & Fix Setup` (`Ctrl+Shift+P`). It detects the file and walks you through fixing permissions. For the manual command, see [TECHNICAL-DETAILS.md](TECHNICAL-DETAILS.md#fixing-permissions-manually).
+Run `Source Swap: Auto-Detect & Setup` (`Ctrl+Shift+P`). It detects the file and walks you through fixing permissions. For the manual command, see [TECHNICAL-DETAILS.md](TECHNICAL-DETAILS.md#fixing-permissions-manually).
 
 > Permissions may need re-fixing after VSCodium updates via your package manager.
 
@@ -76,9 +75,12 @@ Verify your VSCodium installation path matches the platform defaults in [TECHNIC
 
 ### Extension Not Working
 
+If the marketplace doesn't seem to have changed, try a full restart before anything else, a window reload doesn't always pick it up:
+
 1. Reload VSCodium: `Ctrl+Shift+P` → "Reload Window"
-2. Reinstall VSIX file
-3. Check console for errors (Help → Toggle Developer Tools)
+2. Restart VSCodium completely if the reload didn't work
+3. Reinstall VSIX file
+4. Check console for errors (Help → Toggle Developer Tools)
 
 ## License
 
