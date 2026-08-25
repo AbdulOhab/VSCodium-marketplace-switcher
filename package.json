@@ -3,6 +3,7 @@
   "displayName": "Source Swap",
   "description": "Switches between MS Marketplace and Open-VSX",
   "version": "1.0.0",
+  "publisher": "AbdulOhab",
   "icon": "icon.png",
   "repository": {
     "type": "git",
@@ -54,7 +55,7 @@
         },
         "sourceSwap.windowsUserPath": {
           "type": "string",
-          "default": "%LOCALAPPDATA%\\VSCodium\\resources\\app\\product.json",
+          "default": "%LOCALAPPDATA%\\Programs\\VSCodium\\resources\\app\\product.json",
           "description": "Default user path for Windows systems",
           "scope": "machine"
         },

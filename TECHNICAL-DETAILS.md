@@ -64,7 +64,7 @@ Same read + check as `switch`, but only reports the current source. It never wri
 | ----------- | ---------------------------------------------------------------- |
 | **Linux**   | `/opt/vscodium/resources/app/product.json`                       |
 | **macOS**   | `/Applications/VSCodium.app/Contents/Resources/app/product.json` |
-| **Windows** | `%LOCALAPPDATA%\VSCodium\resources\app\product.json`              |
+| **Windows** | `%LOCALAPPDATA%\Programs\VSCodium\resources\app\product.json`     |
 
 ### Candidates checked by Auto-Detect & Fix Setup
 
@@ -72,7 +72,7 @@ Same read + check as `switch`, but only reports the current source. It never wri
 | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Linux**   | `/opt/vscodium/...`, `/usr/share/vscodium/...`, `/usr/share/vscodium-bin/...` (AUR), `/snap/vscodium/current/...`                                                                                     |
 | **macOS**   | `/Applications/VSCodium.app/...`, `~/Applications/VSCodium.app/...`                                                                                                                                    |
-| **Windows** | `%LOCALAPPDATA%\VSCodium\...` (per-user), `C:\Program Files\VSCodium\...`, `C:\Program Files (x86)\VSCodium\...`                                                                                       |
+| **Windows** | `%LOCALAPPDATA%\Programs\VSCodium\...` (per-user), `%LOCALAPPDATA%\VSCodium\...` (older per-user layout), `C:\Program Files\VSCodium\...`, `C:\Program Files (x86)\VSCodium\...`                       |
 
 If none of these match your install, set `sourceSwap.productJsonPath` manually in Settings.
 

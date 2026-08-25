@@ -133,6 +133,7 @@ function getCandidatePaths() {
     }
     if (process.platform === 'win32') {
         return [
+            path.join(process.env.LOCALAPPDATA || '', 'Programs', 'VSCodium', 'resources', 'app', 'product.json'),
             path.join(process.env.LOCALAPPDATA || '', 'VSCodium', 'resources', 'app', 'product.json'),
             'C:\\Program Files\\VSCodium\\resources\\app\\product.json',
             'C:\\Program Files (x86)\\VSCodium\\resources\\app\\product.json'
@@ -169,7 +170,7 @@ function getProductJsonPath() {
         // Expand %LOCALAPPDATA% if present
         let userPath = windowsUserPath.replace('%LOCALAPPDATA%', process.env.LOCALAPPDATA || '');
         if (!userPath || userPath === '') {
-            userPath = path.join(process.env.LOCALAPPDATA || '', 'VSCodium', 'resources', 'app', 'product.json');
+            userPath = path.join(process.env.LOCALAPPDATA || '', 'Programs', 'VSCodium', 'resources', 'app', 'product.json');
         }
         
         filePath = userPath;
