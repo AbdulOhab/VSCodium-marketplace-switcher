@@ -1,6 +1,7 @@
 # Source Swap for VSCodium
 
 [![Open VSX Registry](https://img.shields.io/open-vsx/v/AbdulOhab/source-swap?label=Open%20VSX)](https://open-vsx.org/extension/AbdulOhab/source-swap)
+[![Downloads](https://img.shields.io/open-vsx/dt/AbdulOhab/source-swap)](https://open-vsx.org/extension/AbdulOhab/source-swap)
 
 Switch between Microsoft Marketplace and Open VSX Registry in VSCodium. VSCodium ships with Open VSX by default, so using the Microsoft Marketplace or other official sources for installing extensions becomes very difficult. Source Swap flips the underlying `product.json` config between the two registries, and can auto-detect your install and fix file permissions for you.
 
